@@ -1,0 +1,35 @@
+[
+  {
+    "id":"access","title":"The second city","source":"Identity","question":"Did a second person use the account?",
+    "events":[
+      ["09:07","Sign-in","A university laptop signs in from Bhopal. The device record is D17."],
+      ["09:11","Sign-in","A service reports a Mumbai address for the same account and device D17."],
+      ["09:13","File activity","The account opens the course timetable. No device or session ID is recorded here."],
+      ["09:18","VPN log","The campus VPN assigned D17 its Mumbai exit address at 09:10. The address matches the second sign-in."]],
+    "options":["Escalate as a verified breach","Request network context","Dismiss all activity"],
+    "initial":1,"final":["Escalate as confirmed account misuse","Close the location alert","Declare the entire session safe"],"answer":1,
+    "reason":"E2 and E4 explain the change in location through a known VPN. E3 lacks a session identifier, so that activity cannot be attributed to a particular person from these records.",
+    "next":"To investigate the file activity separately, request the session ID associated with E3."},
+  {
+    "id":"invoice","title":"A familiar invoice","source":"File review","question":"Should the attachment be released?",
+    "events":[
+      ["10:21","Mail gateway","A fictional invoice arrives in the accounts inbox."],
+      ["10:22","Offline scan","The file contains an external address as plain text. No link was opened."],
+      ["10:23","Watchlist","Its fingerprint is absent from the internal list of previously flagged files."],
+      ["10:31","Supplier callback","The supplier confirms through the established contact number that it sent no invoice today."]],
+    "options":["Release because no hash matched","Confirm malicious code","Hold for sender verification"],
+    "initial":2,"final":["Quarantine and investigate the message","Approve payment","Confirm that code executed"],"answer":0,
+    "reason":"E4 contradicts the sender claim. Holding the message for investigation is justified. E2 is only a text observation, and E3 covers a limited list. None of these establishes execution.",
+    "next":"Ask the mail team to preserve the message and review its delivery and authentication records."},
+  {
+    "id":"archive","title":"The midnight export","source":"Data access","question":"Was this export authorized?",
+    "events":[
+      ["00:02","Audit trail","A department account exports 640 records to an internal archive."],
+      ["00:05","Job calendar","The department schedules an export every Friday at midnight. Today is Friday."],
+      ["00:08","Inventory","The archive is an approved destination for scheduled jobs."],
+      ["00:15","Scheduler","The scheduled job failed before starting. There is no job identifier on the recorded export."]],
+    "options":["Match the export to its job record","Close on timing alone","Declare theft"],
+    "initial":0,"final":["Close as a verified scheduled job","Report confirmed data theft","Keep open and check the initiating session"],"answer":2,
+    "reason":"E2 and E3 explain why the event looked routine. E4 rules out that scheduled run but leaves open the possibility of a permitted manual export. E1 does not establish intent.",
+    "next":"Check for a manual approval and correlate the initiating session with the archive receipt."}
+]
